@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amjad Ali Shah | Web Developer Portfolio</title>
+    <link rel="stylesheet" href="Portfolio.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="portfolio-container" id="home">
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <ul class="navlist" id="navlist">
+                <li><a href="#home" class="Active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Work</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- LEFT SIDE: TEXT CONTENT -->
+        <div class="left-container">
+            <div class="icons">
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-linkedin-in"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-codepen"></i>
+            </div>
+            <div class="content">
+                <p class="intro">Hi I am <span>Amjad Ali Shah</span></p>
+                <h1>Web Developer</h1>
+                <p class="Detail">BSIT Student and Web Developer with experience in
+            HTML, CSS, JavaScript, Java, Android Development,
+            Networking, Cloud Computing and Database Systems.</p>
+                <div class="btn-container">
+                    <button class="hire-me-btn">Hire Me</button>
+                    <button id="viewProjectsBtn">Veiw My Projects</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: DECORATIVE CIRCLES / PHOTO -->
+        <div class="right-container">
+            <div class="design">
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p class="about-intro reveal-card">
+                I'm <span class="highlight">Amjad Ali Shah</span>, a Web Developer who enjoys turning ideas into clean,
+                responsive websites. I focus on writing tidy code, designing simple user-friendly interfaces, and
+                delivering projects that actually work on every screen size. Below is a quick look at my skills,
+                experience and education — think of it as my CV at a glance.
+            </p>
+
+            <div class="about-grid">
+                <div class="about-card reveal-card">
+                    <h3><i class="fa-solid fa-code"></i> Skills</h3>
+                    <div class="skills-list">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Responsive Design</span>
+                        <span>Git &amp; GitHub</span>
+                        <span>React</span>
+                        <span>UI / UX Basics</span>
+                        <span>REST APIs</span>
+                    </div>
+                </div>
+
+                <div class="about-card reveal-card">
+                    <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
+                    <ul class="timeline">
+                        <li>
+                            <h4>Freelance Web Developer</h4>
+                            <span class="timeline-date">2026 — Present</span>
+                            <p>Designing and building custom websites and landing pages for small businesses and individual clients.</p>
+                        </li>
+                        <li>
+                            <h4>Web Development Intern</h4>
+                            <span class="timeline-date">2025 — 2026</span>
+                            <p>Helped build and maintain client websites, fixed bugs, and improved page performance and layout.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="about-card reveal-card">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                    <ul class="timeline">
+                        <li>
+                            <h4>BS Information Technology</h4>
+                            <span class="timeline-date">2024 — 2027</span>
+                            <p>Studied core programming, web technologies and software development fundamentals.</p>
+                        </li>
+                        <li>
+                            <h4>Web Development Certification</h4>
+                            <span class="timeline-date">2024</span>
+                            <p>Completed an intensive course covering modern front-end development practices.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <h2 class="section-title">My Services</h2>
+        <div class="services-grid">
+            <div class="service-card reveal-card">
+                <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Website Development</h3>
+                <p>Custom, responsive websites built from scratch with clean code, modern design and smooth animations.</p>
+            </div>
+            <div class="service-card reveal-card">
+                <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+                <h3>Landing Pages</h3>
+                <p>Fast, high-converting single-page sites for products, personal brands, or marketing campaigns.</p>
+            </div>
+            <div class="service-card reveal-card">
+                <div class="service-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+                <h3>UI / UX Design</h3>
+                <p>Clean, user-friendly layouts and interfaces designed to make your site easy and enjoyable to use.</p>
+            </div>
+            <div class="service-card reveal-card">
+                <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>E-commerce Websites</h3>
+                <p>Online stores with product listings, shopping carts, and a smooth checkout experience.</p>
+            </div>
+            <div class="service-card reveal-card">
+                <div class="service-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+                <h3>Website Redesign &amp; Maintenance</h3>
+                <p>Refreshing outdated websites and providing ongoing updates, fixes and improvements.</p>
+            </div>
+            <div class="service-card reveal-card">
+                <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3>Performance &amp; SEO</h3>
+                <p>Improving site speed, accessibility and search visibility so people can actually find your site.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects" id="work">
+        <h2 class="section-title">My Work</h2>
+        <div class="projects-grid">
+            <div class="project-card reveal-card">
+                <div class="project-icon"><i class="fa-brands fa-html5"></i></div>
+                <h3>Amazon Clone</h3>
+                <p>A responsive e-commerce front end inspired by Amazon, built with HTML, CSS and JavaScript.</p>
+                <a href="/Project code Amazon/Amazon.html" class="project-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="project-card reveal-card">
+                <div class="project-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>car selling website</h3>
+                <p>This is car selling website, featuring smooth animations and a fully responsive layout.</p>
+                <a href="Car wesite\project.html" class="project-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="project-card reveal-card">
+                <div class="project-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                <h3>Anolog Clock</h3>
+                <p>A Anolog clock which will work and fully responsive layout.</p>
+                <a href="Analog Clock\Analogclock2.html" class="project-link">View Project <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIRE ME / CONTACT SECTION -->
+    <section class="hire-cta" id="contact">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p class="reveal-card">Have a project in mind or a website you'd like built? Tell me about it and I'll get back to you.</p>
+        <button class="hire-me-btn cta-btn reveal-card">Hire Me</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-linkedin-in"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-codepen"></i>
+        </div>
+        <p>&copy; <span id="year"></span> Amjad Ali Shah. All rights reserved.</p>
+    </footer>
+
+    <!-- HIRE ME MODAL -->
+    <div class="hire-modal-overlay" id="hireModalOverlay">
+        <div class="hire-modal">
+            <button class="hire-modal-close" id="hireModalClose" aria-label="Close">&times;</button>
+            <h3>Let's Work Together</h3>
+            <p>Fill in your details below — this opens your email app with a message ready to send to me.</p>
+            <form id="hireForm">
+                <input type="text" id="hireName" placeholder="Your Name" required>
+                <input type="email" id="hireEmail" placeholder="Your Email" required>
+                <textarea id="hireMessage" placeholder="Tell me a bit about your project..." rows="4" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="Portfolio.js"></script>
+</body>
+</html>

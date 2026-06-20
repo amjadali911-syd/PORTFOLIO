@@ -1,0 +1,811 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    overflow-x: hidden;
+}
+
+/* ========================= ANIMATIONS ========================= */
+@keyframes letterIn{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.letter{
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: letterIn 0.5s ease forwards;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes fadeIn{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+@keyframes rippleEffect{
+    to{
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+.ripple{
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
+}
+
+.portfolio-container{
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+}
+
+/* ========================= NAVBAR ========================= */
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.navlist{
+    display: flex;
+    gap: 3.5rem;
+    list-style: none;
+}
+.navlist li a{
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1rem;
+    color: #fff;
+    position: relative;
+    transition: transform .15s ease;
+}
+.navlist li a:active{
+    transform: scale(0.92);
+}
+.navlist li a::after, .navlist .Active::after{
+    height: .1rem;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    position: absolute;
+    background: #fff;
+    content: "";
+    transform: scaleX(0);
+    transition: transform .5s;
+    transform-origin: bottom right;
+}
+.navlist li a:hover::after, .navlist .Active::after{
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger{
+    display: none;
+    flex-direction: column;
+    gap: .35rem;
+    cursor: pointer;
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+}
+.hamburger span{
+    width: 1.8rem;
+    height: .2rem;
+    background: #fff;
+    border-radius: 2px;
+    transition: all .3s ease;
+}
+
+/* ========================= LAYOUT ========================= */
+.left-container, .right-container{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+.left-container{
+    background-color: #262525;
+    width: 70%;
+    padding-left: 3rem;
+}
+.right-container{
+    background: linear-gradient(-45deg, #3877ff, #262525 70%);
+    width: 30%;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.3s forwards;
+}
+
+/* ========================= ICONS ========================= */
+.icons, .fa-brands{
+    color: #bbb;
+    font-size: 1.7rem;
+}
+.icons{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease 0.2s forwards;
+}
+.icons .fa-brands{
+    transition: transform .2s ease;
+}
+.icons .fa-brands:active{
+    transform: scale(0.85);
+}
+.icons .fa-brands:hover{
+    cursor: pointer;
+    background: linear-gradient(#fff, #3877ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ========================= TEXT CONTENT ========================= */
+.content{
+    margin-left: 4rem;
+}
+.content .intro, .content h1{
+    opacity: 0;
+}
+.content .intro.letters-ready, .content h1.letters-ready{
+    opacity: 1;
+}
+.content .intro{
+    font-size: 1.5rem;
+    color: #fff;
+}
+.content span{
+    color: #5db9EE;
+}
+.content h1{
+    font-size: 4rem;
+    color: #5db9EE;
+}
+.content .Detail{
+    font-size: 1.1rem;
+    color: #fff;
+    max-width: 38rem;
+    margin: 1.1rem 0 3rem 0;
+    line-height: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.2s forwards;
+}
+
+/* ========================= BUTTONS ========================= */
+.btn-container{
+    display: flex;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.4s forwards;
+}
+.btn-container button{
+    border: .1rem solid #5db9EE;
+    font-size: 1.1rem;
+    padding: .8rem 1.5rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, color .3s ease, transform .15s ease;
+}
+button:active{
+    transform: scale(0.95);
+}
+button:nth-child(1){
+    background: #5db9EE;
+    color: #262525;
+}
+button:nth-child(2){
+    background: transparent;
+    color: #5db9EE;
+    margin-left: 2rem;
+}
+button:nth-child(1):hover{
+    background: transparent;
+    color: #5db9EE;
+}
+button:nth-child(2):hover{
+    background: #5db9EE;
+    color: #262525;
+}
+
+/* ========================= DESIGN / CIRCLES ========================= */
+.design{
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.design .circle{
+    aspect-ratio: 1;
+    position: absolute;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.circle:nth-child(1){
+    background: linear-gradient(90deg, transparent 50%, #262525 50%);
+    width: clamp(14rem, 85%, 38rem);
+}
+.circle:nth-child(2){
+    width: clamp(10rem, 70%, 30rem);
+    background-image: url("Portfolio pic.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1rem solid white;
+    box-shadow:
+        0 0 1rem #fff,
+        inset 0 0 1rem #fff,
+        0 0 2rem #3877ff,
+        inset 0 0 2rem #3877ff,
+        inset 0 0 4rem #3877ff,
+        0 0 4rem #3877ff;
+}
+
+/* ===================================================================
+   SCROLL-REVEAL (shared by section titles and content cards)
+   =================================================================== */
+.section-title{
+    font-size: 2.5rem;
+    color: #5db9EE;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section-title.in-view{
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal-card{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+.reveal-card.in-view{
+    opacity: 1;
+    transform: translateY(0);
+}
+.about-grid .reveal-card:nth-child(1),
+.services-grid .reveal-card:nth-child(1),
+.projects-grid .reveal-card:nth-child(1){ transition-delay: 0.1s; }
+.about-grid .reveal-card:nth-child(2),
+.services-grid .reveal-card:nth-child(2),
+.projects-grid .reveal-card:nth-child(2){ transition-delay: 0.25s; }
+.about-grid .reveal-card:nth-child(3),
+.services-grid .reveal-card:nth-child(3),
+.projects-grid .reveal-card:nth-child(3){ transition-delay: 0.4s; }
+.services-grid .reveal-card:nth-child(4){ transition-delay: 0.1s; }
+.services-grid .reveal-card:nth-child(5){ transition-delay: 0.25s; }
+.services-grid .reveal-card:nth-child(6){ transition-delay: 0.4s; }
+
+/* ===================================================================
+   PROJECTS SECTION
+   =================================================================== */
+.projects{
+    width: 100%;
+    background: #1c1c1c;
+    padding: 6rem 3rem;
+    color: #fff;
+}
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 70rem;
+    margin: 3rem auto 0;
+}
+.project-card{
+    background: #262525;
+    border: 1px solid rgba(56, 119, 255, 0.2);
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.project-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(56, 119, 255, 0.25);
+}
+.project-icon{
+    font-size: 2.5rem;
+    color: #5db9EE;
+    margin-bottom: 1rem;
+}
+.project-card h3{
+    margin-bottom: .8rem;
+}
+.project-card p{
+    color: #bbb;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.project-link{
+    display: inline-block;
+    color: #5db9EE;
+    text-decoration: none;
+    border: .1rem solid #5db9EE;
+    padding: .5rem 1.2rem;
+    border-radius: .5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, color .3s ease, transform .15s ease;
+}
+.project-link:hover{
+    background: #5db9EE;
+    color: #262525;
+}
+.project-link:active{
+    transform: scale(0.95);
+}
+
+/* ===================================================================
+   ABOUT SECTION (CV)
+   =================================================================== */
+.about{
+    width: 100%;
+    background: #262525;
+    padding: 6rem 3rem;
+    color: #fff;
+}
+.about-content{
+    max-width: 70rem;
+    margin: 3rem auto 0;
+}
+.about-intro{
+    text-align: center;
+    max-width: 50rem;
+    margin: 0 auto 3rem;
+    color: #bbb;
+    line-height: 1.9;
+    font-size: 1.05rem;
+}
+.about-intro .highlight{
+    color: #5db9EE;
+    font-weight: 600;
+}
+.about-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+.about-card{
+    background: #1c1c1c;
+    border: 1px solid rgba(56, 119, 255, 0.2);
+    border-radius: 1rem;
+    padding: 2rem;
+}
+.about-card h3{
+    color: #5db9EE;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+.about-card h3 i{
+    margin-right: .6rem;
+}
+.skills-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+}
+.skills-list span{
+    background: rgba(93, 185, 238, 0.12);
+    border: 1px solid rgba(93, 185, 238, 0.35);
+    color: #5db9EE;
+    padding: .4rem .9rem;
+    border-radius: 2rem;
+    font-size: .85rem;
+}
+.timeline{
+    list-style: none;
+}
+.timeline li{
+    padding-left: 1.2rem;
+    border-left: 2px solid #3877ff;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+.timeline li::before{
+    content: "";
+    position: absolute;
+    left: -.4rem;
+    top: .3rem;
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: #5db9EE;
+}
+.timeline li:last-child{
+    margin-bottom: 0;
+}
+.timeline h4{
+    font-size: 1rem;
+    margin-bottom: .2rem;
+}
+.timeline-date{
+    display: block;
+    font-size: .8rem;
+    color: #5db9EE;
+    margin-bottom: .5rem;
+}
+.timeline p{
+    color: #bbb;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* ===================================================================
+   SERVICES SECTION
+   =================================================================== */
+.services{
+    width: 100%;
+    background: #1c1c1c;
+    padding: 6rem 3rem;
+    color: #fff;
+}
+.services-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 70rem;
+    margin: 3rem auto 0;
+}
+.service-card{
+    background: #262525;
+    border: 1px solid rgba(56, 119, 255, 0.2);
+    border-radius: 1rem;
+    padding: 2.2rem 2rem;
+    text-align: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.service-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(56, 119, 255, 0.25);
+}
+.service-icon{
+    font-size: 2.5rem;
+    color: #5db9EE;
+    margin-bottom: 1rem;
+}
+.service-card h3{
+    margin-bottom: .8rem;
+}
+.service-card p{
+    color: #bbb;
+    line-height: 1.6;
+}
+
+/* ===================================================================
+   HIRE ME / CONTACT SECTION
+   =================================================================== */
+.hire-cta{
+    width: 100%;
+    background: linear-gradient(-45deg, #3877ff, #262525 70%);
+    padding: 6rem 3rem;
+    color: #fff;
+    text-align: center;
+}
+.hire-cta .section-title{
+    margin-bottom: 1rem;
+}
+.hire-cta p{
+    max-width: 40rem;
+    margin: 0 auto 2.5rem;
+    color: #eee;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+.cta-btn{
+    background: #5db9EE;
+    color: #262525;
+    border: .1rem solid #5db9EE;
+    font-size: 1.1rem;
+    padding: .9rem 2.2rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, color .3s ease, transform .15s ease;
+}
+.cta-btn:hover{
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+}
+.cta-btn:active{
+    transform: scale(0.95);
+}
+
+/* ===================================================================
+   FOOTER
+   =================================================================== */
+.footer{
+    width: 100%;
+    background: #262525;
+    color: #bbb;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+}
+.footer-icons{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+.footer-icons i{
+    color: #bbb;
+    transition: color .2s ease;
+    cursor: pointer;
+}
+.footer-icons i:hover{
+    color: #5db9EE;
+}
+.footer p{
+    font-size: .9rem;
+}
+
+/* ===================================================================
+   HIRE ME MODAL
+   =================================================================== */
+.hire-modal-overlay{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+    padding: 1.5rem;
+}
+.hire-modal-overlay.active{
+    opacity: 1;
+    visibility: visible;
+}
+.hire-modal{
+    background: #262525;
+    border: 1px solid rgba(56, 119, 255, 0.3);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 28rem;
+    position: relative;
+    color: #fff;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+.hire-modal-overlay.active .hire-modal{
+    transform: translateY(0);
+}
+.hire-modal h3{
+    color: #5db9EE;
+    font-size: 1.6rem;
+    margin-bottom: .6rem;
+}
+.hire-modal p{
+    color: #bbb;
+    font-size: .9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.hire-modal-close{
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: transparent;
+    border: none;
+    color: #bbb;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+.hire-modal-close:hover{
+    color: #5db9EE;
+}
+#hireForm{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+#hireForm input,
+#hireForm textarea{
+    background: #1c1c1c;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: .5rem;
+    padding: .8rem 1rem;
+    color: #fff;
+    font-size: .95rem;
+    font-family: inherit;
+    resize: vertical;
+}
+#hireForm input::placeholder,
+#hireForm textarea::placeholder{
+    color: #888;
+}
+#hireForm input:focus,
+#hireForm textarea:focus{
+    outline: none;
+    border-color: #5db9EE;
+}
+#hireForm button{
+    background: #5db9EE;
+    color: #262525;
+    border: none;
+    border-radius: .5rem;
+    padding: .8rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, transform .15s ease;
+}
+#hireForm button:hover{
+    background: #3877ff;
+    color: #fff;
+}
+#hireForm button:active{
+    transform: scale(0.97);
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+
+/* Small laptops / tablets in landscape */
+@media (max-width: 1024px){
+    .content h1{
+        font-size: 3rem;
+    }
+    .content .Detail{
+        max-width: 28rem;
+        font-size: 1rem;
+    }
+    .navlist{
+        gap: 2rem;
+    }
+}
+
+/* Tablets / large phones -> stack left & right containers */
+@media (max-width: 850px){
+    .portfolio-container{
+        flex-direction: column;
+    }
+    .navbar{
+        height: 10vh;
+        padding: 0 1.5rem;
+    }
+    .left-container, .right-container{
+        width: 100%;
+        height: auto;
+    }
+    .left-container{
+        flex-direction: column;
+        padding: 9rem 1.5rem 3rem;
+        text-align: center;
+    }
+    .content{
+        margin-left: 0;
+        margin-top: 2rem;
+    }
+    .content .Detail{
+        max-width: 100%;
+        margin: 1.1rem 0 2rem;
+    }
+    .icons{
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+    .btn-container{
+        justify-content: center;
+    }
+    .right-container{
+        height: 60vh;
+    }
+    .projects, .about, .services, .hire-cta{
+        padding: 4rem 1.5rem;
+    }
+
+    /* Mobile dropdown nav */
+    .hamburger{
+        display: flex;
+    }
+    .navlist{
+        position: fixed;
+        top: 10vh;
+        left: 0;
+        width: 100%;
+        height: 0;
+        overflow: hidden;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+        background: #262525;
+        transition: height .4s ease;
+    }
+    .navlist.active{
+        height: 50vh;
+        padding: 2rem 0;
+    }
+    .hamburger.active span:nth-child(1){
+        transform: translateY(.55rem) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2){
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3){
+        transform: translateY(-.55rem) rotate(-45deg);
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px){
+    .content h1{
+        font-size: 2.2rem;
+    }
+    .content .intro{
+        font-size: 1.2rem;
+    }
+    .content .Detail{
+        font-size: .95rem;
+        line-height: 1.5rem;
+    }
+    .btn-container{
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    .btn-container button:nth-child(2){
+        margin-left: 0;
+    }
+    .right-container{
+        height: 45vh;
+    }
+    .section-title{
+        font-size: 1.9rem;
+    }
+    .hire-modal{
+        padding: 2rem 1.5rem;
+    }
+}
